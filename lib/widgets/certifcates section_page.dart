@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:flutter_staggered_animations/flutter_staggered_animations.dart';
-import 'dart:ui';
 
 class CertificateSection extends StatelessWidget {
   const CertificateSection({super.key});
@@ -14,98 +13,138 @@ class CertificateSection extends StatelessWidget {
 
     final List<Map<String, String>> certificates = [
       {
-        "image": "assets/mtf.png",
+        "image": "assets/mtf.webp",
         "title": "DevOps Certificate",
         "issuer": "MTF Institute",
-        "url": "https://edu.gtf.pt/pluginfile.php/1/tool_certificate/issues/1743439939/3178026125MC.pdf"
+        "url":
+            "https://edu.gtf.pt/pluginfile.php/1/tool_certificate/issues/1743439939/3178026125MC.pdf",
       },
       {
-        "image": "assets/flu.png",
+        "image": "assets/flu.webp",
         "title": "Flutter Programming",
         "issuer": "Udemy",
-        "url": "https://www.udemy.com/certificate/UC-fb4001a5-4da0-4714-8ebe-6b86d7a6e139/"
+        "url":
+            "https://www.udemy.com/certificate/UC-fb4001a5-4da0-4714-8ebe-6b86d7a6e139/",
+      },
+      {
+        "image": "assets/Ai.webp",
+        "title": "AI Essentials",
+        "issuer": "MTF Institute",
+        "url":
+            "https://edu.gtf.pt/pluginfile.php/1/tool_certificate/issues/1749671058/5688672423MC.pdf",
+      },
+      {
+        "image": "assets/agil.webp",
+        "title": "AGILE Methodology",
+        "issuer": "MTf Institute",
+        "url":
+            "https://edu.gtf.pt/pluginfile.php/1/tool_certificate/issues/1749671525/0820710689MC.pdf",
+      },
+      {
+        "image": "assets/FLUTTER.webp",
+        "title": "Mobile App Development",
+        "issuer": "IBM",
+        "url":
+        "https://www.coursera.org/account/accomplishments/certificate/HHURFW00H3Q0",
+      },
+      {
+        "image": "assets/GOOGLE.webp",
+        "title": "Ai Essentials",
+        "issuer": "Google",
+        "url":
+        "https://www.coursera.org/account/accomplishments/specialization/certificate/4H54MV7COMVB",
       },
     ];
 
-    return Container(
-      width: double.infinity,
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 48),
-      decoration: const BoxDecoration(
-        gradient: LinearGradient(
-          colors: [Color(0xFFfafcfb), Color(0xFF45a99d)],
-          begin: Alignment.centerLeft,
-          end: Alignment.centerRight,
-        ),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.center,
-        children: [
-          Text(
-            "My Certificates",
-            style: GoogleFonts.montserrat(
-              fontSize: 32,
-              fontWeight: FontWeight.bold,
-              color: Colors.white,
-              letterSpacing: 1.5,
-            ),
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 48, 16, 80),
+      child: Container(
+        width: double.infinity,
+        padding: const EdgeInsets.fromLTRB(16, 48, 16, 80),
+        decoration: const BoxDecoration(
+          gradient: LinearGradient(
+            colors: [Color(0xFFfafcfb), Color(0xFF45a99d)],
+            begin: Alignment.centerLeft,
+            end: Alignment.centerRight,
           ),
-          const SizedBox(height: 40),
-          isMobile
-              ? Column(
-            children: List.generate(certificates.length, (index) {
-              final cert = certificates[index];
-              return AnimationConfiguration.staggeredList(
-                position: index,
-                duration: const Duration(milliseconds: 600),
-                child: SlideAnimation(
-                  verticalOffset: 50,
-                  child: FadeInAnimation(
-                    child: Padding(
-                      padding: const EdgeInsets.only(bottom: 24),
-                      child: HoverCard(
-                        imageUrl: cert['image']!,
-                        title: cert['title']!,
-                        issuer: cert['issuer']!,
-                        url: cert['url']!,
-                        brandColor: brandColor,
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
+            Text(
+              "My Certificates",
+              style: GoogleFonts.montserrat(
+                fontSize: 32,
+                fontWeight: FontWeight.bold,
+                color: Colors.white,
+                letterSpacing: 1.5,
+              ),
+            ),
+            const SizedBox(height: 40),
+            isMobile
+                ? Column(
+                  children: List.generate(certificates.length, (index) {
+                    final cert = certificates[index];
+                    return AnimationConfiguration.staggeredList(
+                      position: index,
+                      duration: const Duration(milliseconds: 600),
+                      child: SlideAnimation(
+                        verticalOffset: 50,
+                        child: FadeInAnimation(
+                          child: Padding(
+                            padding: const EdgeInsets.only(bottom: 24),
+                            child: HoverCard(
+                              imageUrl: cert['image']!,
+                              title: cert['title']!,
+                              issuer: cert['issuer']!,
+                              url: cert['url']!,
+                              brandColor: brandColor,
+                            ),
+                          ),
+                        ),
+                      ),
+                    );
+                  }),
+                )
+                : SizedBox(
+                  height: 520,
+                  width: double.infinity,
+                  child: ScrollConfiguration(
+                    behavior: const ScrollBehavior().copyWith(scrollbars: true),
+                    child: SingleChildScrollView(
+                      scrollDirection: Axis.horizontal,
+                      child: Align(
+                        alignment: Alignment.centerLeft,
+                        child: Row(
+                          children: List.generate(certificates.length, (index) {
+                            final cert = certificates[index];
+                            return Padding(
+                              padding: const EdgeInsets.only(right: 36),
+                              child: AnimationConfiguration.staggeredList(
+                                position: index,
+                                duration: const Duration(milliseconds: 600),
+                                child: SlideAnimation(
+                                  horizontalOffset: 50,
+                                  child: FadeInAnimation(
+                                    child: HoverCard(
+                                      imageUrl: cert['image']!,
+                                      title: cert['title']!,
+                                      issuer: cert['issuer']!,
+                                      url: cert['url']!,
+                                      brandColor: brandColor,
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            );
+                          }),
+                        ),
                       ),
                     ),
                   ),
                 ),
-              );
-            }),
-          )
-              : SizedBox(
-            height: 460,
-            child: AnimationLimiter(
-              child: ListView.separated(
-                scrollDirection: Axis.horizontal,
-                padding: const EdgeInsets.symmetric(horizontal: 24),
-                itemCount: certificates.length,
-                separatorBuilder: (_, __) => const SizedBox(width: 32),
-                itemBuilder: (context, index) {
-                  final cert = certificates[index];
-                  return AnimationConfiguration.staggeredList(
-                    position: index,
-                    duration: const Duration(milliseconds: 600),
-                    child: SlideAnimation(
-                      horizontalOffset: 50,
-                      child: FadeInAnimation(
-                        child: HoverCard(
-                          imageUrl: cert['image']!,
-                          title: cert['title']!,
-                          issuer: cert['issuer']!,
-                          url: cert['url']!,
-                          brandColor: brandColor,
-                        ),
-                      ),
-                    ),
-                  );
-                },
-              ),
-            ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }
@@ -119,6 +158,7 @@ class HoverCard extends StatefulWidget {
   final Color brandColor;
 
   const HoverCard({
+    super.key,
     required this.imageUrl,
     required this.title,
     required this.issuer,
@@ -142,6 +182,8 @@ class _HoverCardState extends State<HoverCard> {
 
   @override
   Widget build(BuildContext context) {
+    final isMobile = MediaQuery.of(context).size.width < 700;
+
     return MouseRegion(
       onEnter: (_) => setState(() => isHovered = true),
       onExit: (_) => setState(() => isHovered = false),
@@ -149,7 +191,8 @@ class _HoverCardState extends State<HoverCard> {
         duration: const Duration(milliseconds: 300),
         transform: Matrix4.identity()..scale(isHovered ? 1.05 : 1.0),
         curve: Curves.easeInOut,
-        width: 380,
+        width: isMobile ? double.infinity : 380,
+        constraints: isMobile ? const BoxConstraints(maxWidth: 350) : null,
         decoration: BoxDecoration(
           color: Colors.white,
           borderRadius: BorderRadius.circular(18),
@@ -158,40 +201,46 @@ class _HoverCardState extends State<HoverCard> {
               color: isHovered ? Colors.black26 : Colors.black12,
               blurRadius: isHovered ? 14 : 10,
               offset: const Offset(0, 6),
-            )
+            ),
           ],
         ),
         child: InkWell(
           onTap: _launchUrl,
           borderRadius: BorderRadius.circular(18),
           child: Column(
+            mainAxisSize: MainAxisSize.min,
             children: [
               ClipRRect(
-                borderRadius: const BorderRadius.vertical(top: Radius.circular(18)),
+                borderRadius: const BorderRadius.vertical(
+                  top: Radius.circular(18),
+                ),
                 child: Image.asset(
                   widget.imageUrl,
-                  height: 300,
-                  width: MediaQuery.of(context).size.width < 700
-                      ? double.infinity
-                      : MediaQuery.of(context).size.width * 0.8,
+                  height: isMobile ? 200 : 280,
+                  width: double.infinity,
                   fit: BoxFit.cover,
-                  errorBuilder: (context, error, stackTrace) => Container(
-                    height: 250,
-                    color: Colors.grey[300],
-                    alignment: Alignment.center,
-                    child: const Icon(Icons.broken_image, size: 40, color: Colors.grey),
-                  ),
-                )
+                  errorBuilder:
+                      (context, error, stackTrace) => Container(
+                        height: isMobile ? 200 : 280,
+                        color: Colors.grey[300],
+                        alignment: Alignment.center,
+                        child: const Icon(
+                          Icons.broken_image,
+                          size: 40,
+                          color: Colors.grey,
+                        ),
+                      ),
+                ),
               ),
               Padding(
-                padding: const EdgeInsets.all(20),
+                padding: EdgeInsets.all(isMobile ? 16 : 20),
                 child: Column(
                   children: [
                     Text(
                       widget.title,
                       textAlign: TextAlign.center,
                       style: GoogleFonts.montserrat(
-                        fontSize: 22,
+                        fontSize: isMobile ? 18 : 22,
                         fontWeight: FontWeight.w700,
                         color: const Color(0xFF222222),
                       ),
@@ -201,7 +250,7 @@ class _HoverCardState extends State<HoverCard> {
                       widget.issuer,
                       textAlign: TextAlign.center,
                       style: GoogleFonts.montserrat(
-                        fontSize: 16,
+                        fontSize: isMobile ? 14 : 16,
                         color: widget.brandColor,
                       ),
                     ),

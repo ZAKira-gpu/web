@@ -1,5 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:website_portfolio/widgets/project%20details_page%202.dart';
+import 'package:website_portfolio/widgets/project%20details_page%203.dart';
+import 'package:website_portfolio/widgets/project%20details_page%204.dart';
+import 'package:website_portfolio/widgets/project%20details_page%205.dart';
 import 'package:website_portfolio/widgets/project%20details_page.dart';
 
 class ProjectCard extends StatefulWidget {
@@ -12,7 +16,6 @@ class ProjectCard extends StatefulWidget {
     required this.title,
     required this.description,
     required this.onTap,
-
   });
 
   @override
@@ -24,6 +27,8 @@ class _ProjectCardState extends State<ProjectCard> {
 
   @override
   Widget build(BuildContext context) {
+    final isMobile = MediaQuery.of(context).size.width < 700;
+
     return MouseRegion(
       onEnter: (_) => setState(() => _hover = true),
       onExit: (_) => setState(() => _hover = false),
@@ -45,8 +50,9 @@ class _ProjectCardState extends State<ProjectCard> {
             ),
           ],
         ),
-        margin: const EdgeInsets.all(12),
-        width: 420,
+        margin: EdgeInsets.all(isMobile ? 8 : 12),
+        width: isMobile ? double.infinity : 420,
+        constraints: isMobile ? const BoxConstraints(maxWidth: 400) : null,
         child: InkWell(
           onTap: widget.onTap,
           borderRadius: BorderRadius.circular(12),
@@ -54,17 +60,69 @@ class _ProjectCardState extends State<ProjectCard> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               ClipRRect(
-                borderRadius: const BorderRadius.vertical(top: Radius.circular(12)),
-                child: Image.network(widget.imageUrl, height: 260, width: double.infinity, fit: BoxFit.cover),
+                borderRadius: const BorderRadius.vertical(
+                  top: Radius.circular(12),
+                ),
+                child: Image.network(
+                  widget.imageUrl,
+                  height: isMobile ? 200 : 260,
+                  width: double.infinity,
+                  fit: BoxFit.cover,
+                  loadingBuilder: (context, child, loadingProgress) {
+                    if (loadingProgress == null) return child;
+                    return Container(
+                      height: isMobile ? 200 : 260,
+                      width: double.infinity,
+                      color: Colors.grey[300],
+                      child: Center(
+                        child: CircularProgressIndicator(
+                          value:
+                              loadingProgress.expectedTotalBytes != null
+                                  ? loadingProgress.cumulativeBytesLoaded /
+                                      loadingProgress.expectedTotalBytes!
+                                  : null,
+                          color: const Color(0xFF5ea092),
+                        ),
+                      ),
+                    );
+                  },
+                  errorBuilder:
+                      (context, error, stackTrace) => Container(
+                        height: isMobile ? 200 : 260,
+                        width: double.infinity,
+                        color: Colors.grey[300],
+                        child: const Center(
+                          child: Icon(
+                            Icons.error_outline,
+                            size: 50,
+                            color: Colors.grey,
+                          ),
+                        ),
+                      ),
+                ),
               ),
               Padding(
-                padding: const EdgeInsets.all(12),
+                padding: EdgeInsets.all(isMobile ? 16 : 12),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(widget.title, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold,color: Colors.white)),
-                    const SizedBox(height: 6),
-                    Text(widget.description, style: const TextStyle(fontSize: 14, color: Colors.white)),
+                    Text(
+                      widget.title,
+                      textAlign: TextAlign.center,
+                      style: GoogleFonts.montserrat(
+                        fontSize: isMobile ? 18 : 22,
+                        fontWeight: FontWeight.w700,
+                        color: Colors.white,
+                      ),
+                    ),
+                    const SizedBox(height: 8),
+                    Text(
+                      widget.description,
+                      style: GoogleFonts.montserrat(
+                        fontSize: isMobile ? 14 : 16,
+                        color: Colors.white,
+                      ),
+                    ),
                   ],
                 ),
               ),
@@ -81,41 +139,86 @@ class ProjectsSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final isMobile = MediaQuery.of(context).size.width < 700;
+
     final projects = [
       ProjectCard(
-        imageUrl: 'https://9to5mac.com/wp-content/uploads/sites/6/2023/04/Apple-Weather-app.jpg?quality=82&strip=all&w=1024/300x200',
-        title: 'AI Attendance System',
-        description: 'A face recognition-based attendance system with YOLOv8.',
+        imageUrl:
+            'https://9to5mac.com/wp-content/uploads/sites/6/2023/04/Apple-Weather-app.jpg?quality=82&strip=all&w=1024/300x200',
+        title: ' Weather App',
+        description:
+            'A beautifully animated weather application built using Flutter.',
         onTap: () {
           Navigator.push(
             context,
-            MaterialPageRoute(
-              builder: (_) =>  ProjectDetailsPage(imageUrl: 'https://9to5mac.com/wp-content/uploads/sites/6/2023/04/Apple-Weather-app.jpg?quality=82&strip=all&w=1024', title: "weather app", description: "Experience the weather like never before with our innovative 3D Weather App, designed to deliver real-time weather updates in a visually immersive way. Whether it's a sunny day or a thunderstorm, our app brings the forecast to life with dynamic 3D cloud animations that reflect the current weather conditions — right on your screen.", tools: ["-dart" ,"-flutter"], platforms: ["-android","ios","desktop"], tags: ["mobile app","weather app","Api","3d modeling"], links: ["links"], developer: "Zaki"),
-            ),
+            MaterialPageRoute(builder: (_) => ProjectDetailsPage()),
           );
         },
       ),
-
-
-
-
+      ProjectCard(
+        imageUrl:
+            'https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D/300x200',
+        title: ' Website for startup',
+        description:
+            'A responsive modern website for startup called orama using Flutter.',
+        onTap: () {
+          Navigator.push(
+            context,
+            MaterialPageRoute(builder: (_) => ProjectDetailsPage2()),
+          );
+        },
+      ),
+      ProjectCard(
+        imageUrl:
+        'https://images.unsplash.com/photo-1585241936939-be4099591252?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D/300x200',
+        title: 'Hoopoe App',
+        description:
+        'News app that give you daily articles, enhanced and powered by AI.',
+        onTap: () {
+          Navigator.push(
+            context,
+            MaterialPageRoute(builder: (_) => project3()),
+          );
+        },
+      ),
+      ProjectCard(
+        imageUrl:
+        'https://images.unsplash.com/photo-1641156803026-0b819059b04d?q=80&w=1332&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D/300x200',
+        title: ' Hoopoe News and AI Backend',
+        description:
+        'A backend that fetches news and powered by AI ',
+        onTap: () {
+          Navigator.push(
+            context,
+            MaterialPageRoute(builder: (_) => project4()),
+          );
+        },
+      ),
+      ProjectCard(
+        imageUrl:
+        'https://plus.unsplash.com/premium_photo-1683141047802-524f4100f656?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D/300x200',
+        title: 'CV-AI backend',
+        description:
+        'A backend that detect weapons in cctv footage using yolo',
+        onTap: () {
+          Navigator.push(
+            context,
+            MaterialPageRoute(builder: (_) => project5()),
+          );
+        },
+      ),
     ];
 
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 48),
       decoration: const BoxDecoration(
-    gradient: LinearGradient(
-    colors: [
-        Color(0xFFfafcfb),
-    Color(0xFF45a99d),
-    ],
-    begin: Alignment.centerLeft,
-    end: Alignment.centerRight,
-    ),
-    ),
-
-
+        gradient: LinearGradient(
+          colors: [Color(0xFFfafcfb), Color(0xFF45a99d)],
+          begin: Alignment.centerLeft,
+          end: Alignment.centerRight,
+        ),
+      ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
@@ -124,41 +227,45 @@ class ProjectsSection extends StatelessWidget {
             child: Text(
               "My Projects",
               style: GoogleFonts.montserrat(
-                fontSize: 32,
+                fontSize: isMobile ? 28 : 32,
                 fontWeight: FontWeight.bold,
                 color: Colors.white,
                 letterSpacing: 1.5,
               ),
             ),
           ),
-          const SizedBox(height: 54),
+          SizedBox(height: isMobile ? 32 : 54),
 
-          // Horizontally scrollable project cards aligned to the left
-          SizedBox(
-            height: 420, // Adjust height to your card height
-            width: double.infinity, // Takes up the full width of the screen
-            child: ScrollConfiguration(
-              behavior: const ScrollBehavior().copyWith(scrollbars: true),
-              child: SingleChildScrollView(
-                scrollDirection: Axis.horizontal,
-                child: Align(
-                  alignment: Alignment.centerLeft,
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: projects
-                        .map((project) => Padding(
-                      padding: const EdgeInsets.only(right: 26),
-                      child: project,
-                    ))
-                        .toList(),
+          // Responsive project cards layout
+          isMobile
+              ? Column(children: projects.map((project) => project).toList())
+              : SizedBox(
+                height: 420,
+                width: double.infinity,
+                child: ScrollConfiguration(
+                  behavior: const ScrollBehavior().copyWith(scrollbars: true),
+                  child: SingleChildScrollView(
+                    scrollDirection: Axis.horizontal,
+                    child: Align(
+                      alignment: Alignment.centerLeft,
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children:
+                            projects
+                                .map(
+                                  (project) => Padding(
+                                    padding: const EdgeInsets.only(right: 26),
+                                    child: project,
+                                  ),
+                                )
+                                .toList(),
+                      ),
+                    ),
                   ),
                 ),
               ),
-            ),
-          ),
         ],
       ),
-
     );
   }
 }

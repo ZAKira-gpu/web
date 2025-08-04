@@ -1,326 +1,456 @@
 import 'package:flutter/material.dart';
-import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:url_launcher/url_launcher.dart';
+import 'package:font_awesome_flutter/font_awesome_flutter.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 
-class ProjectDetailsPage extends StatefulWidget {
-  final String imageUrl;
-  final String title;
-  final String description;
-  final List<String> tools;
-  final List<String> platforms;
-  final List<String> tags;
-  final List<String> links;
-  final String developer;
-
-  const ProjectDetailsPage({
-    super.key,
-    required this.imageUrl,
-    required this.title,
-    required this.description,
-    required this.tools,
-    required this.platforms,
-    required this.tags,
-    required this.links,
-    required this.developer,
-  });
-
-  @override
-  State<ProjectDetailsPage> createState() => _ProjectDetailsPageState();
-}
-
-class _ProjectDetailsPageState extends State<ProjectDetailsPage>
-    with SingleTickerProviderStateMixin {
-  late AnimationController _controller;
-  bool _isExpanded = false;
-
-  @override
-  void initState() {
-    super.initState();
-    _controller = AnimationController(
-      duration: const Duration(seconds: 2),
-      vsync: this,
-    )..repeat(reverse: true);
-  }
-
-  @override
-  void dispose() {
-    _controller.dispose();
-    super.dispose();
-  }
+class ProjectDetailsPage extends StatelessWidget {
+  const ProjectDetailsPage({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final width = MediaQuery.of(context).size.width;
+    final height = MediaQuery.of(context).size.height;
     return Scaffold(
-      body: Column(
-        children: [
-          // IMAGE HEADER
-          SizedBox(
-            height: MediaQuery.of(context).size.height * 0.6,
-            width: double.infinity,
-            child: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 0, vertical: 0),
-              decoration: const BoxDecoration(
-                gradient: LinearGradient(
-                  begin: Alignment.centerLeft,
-                  end: Alignment.centerRight,
-                  colors: [Color(0xFFe0f2f1), Color(0xFFb2dfdb)],
-                ),
-              ),
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Container(
-                    decoration: BoxDecoration(
-                      color: Colors.white,
-                      borderRadius: BorderRadius.circular(16),
-                      border: Border.all(color: Colors.grey.shade300, width: 1),
-                      boxShadow: [
-                        BoxShadow(
-                          color: Colors.black.withOpacity(0.1),
-                          blurRadius: 8,
-                          offset: const Offset(0, 4),
-                        ),
-                      ],
-                    ),
-                    child: Image.network(
-                      widget.imageUrl,
-                      width: MediaQuery.of(context).size.width * 0.7,
-                      height: MediaQuery.of(context).size.height * 0.5, // fills most of upper half
-                      fit: BoxFit.cover,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ),
-
-          // DESCRIPTION + INFO
-          SizedBox(
-            height: MediaQuery.of(context).size.height * 0.4,
-            width: double.infinity,
-            child: AnimatedBuilder(
-              animation: _controller,
-              builder: (context, child) {
+      backgroundColor: Colors.white,
+      body: SingleChildScrollView(
+        child: Column(
+          children: [
+            // Hero Section with gradient and wave
+            LayoutBuilder(
+              builder: (context, constraints) {
+                final isMobile = constraints.maxWidth < 900;
                 return Stack(
                   children: [
-                    Container(
-                      decoration: const BoxDecoration(
-                        gradient: LinearGradient(
-                          begin: Alignment.centerLeft,
-                          end: Alignment.centerRight,
-                          colors: [Color(0xFFe0f2f1), Color(0xFFb2dfdb)],
-                        ),
-                      ),
-                    ),
-                    Positioned.fill(
+                    // Gradient background with wave
+                    SizedBox(
+                      width: double.infinity,
+                      height: isMobile ? 700 : height * 0.75,
                       child: ClipPath(
-                        clipper: TopCurveClipper(progress: _controller.value),
+                        clipper: LandingWaveClipper(),
                         child: Container(
                           decoration: const BoxDecoration(
                             gradient: LinearGradient(
+                              colors: [Color(0xFF4DB6AC), Color(0xFF00796B)],
                               begin: Alignment.topLeft,
                               end: Alignment.bottomRight,
-                              colors: [Color(0xFF5ea092), Color(0xFF2c5952)],
-                            ),
-                          ),
-                          child: Padding(
-                            padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 24),
-                            child: LayoutBuilder(
-                              builder: (context, constraints) {
-                                if (constraints.maxWidth < 800) {
-                                  return SingleChildScrollView(
-                                    child: Column(
-                                      crossAxisAlignment: CrossAxisAlignment.start,
-                                      children: [
-                                        _buildLeftDescription(),
-                                        const SizedBox(height: 24),
-                                        _buildRightInfo(),
-                                      ],
-                                    ),
-                                  );
-                                } else {
-                                  return Row(
-                                    crossAxisAlignment: CrossAxisAlignment.start,
-                                    children: [
-                                      Expanded(flex: 3, child: _buildLeftDescription()),
-                                      Expanded(flex: 2, child: _buildRightInfo()),
-                                    ],
-                                  );
-                                }
-                              },
                             ),
                           ),
                         ),
+                      ),
+                    ),
+                    // Hero content
+                    SizedBox(
+                      width: double.infinity,
+                      height: isMobile ? 700 : height * 0.75,
+                      child: Padding(
+                        padding: EdgeInsets.symmetric(
+                          horizontal: isMobile ? 16 : 80,
+                          vertical: isMobile ? 32 : 0,
+                        ),
+                        child:
+                            isMobile
+                                ? Column(
+                                  mainAxisAlignment: MainAxisAlignment.center,
+                                  crossAxisAlignment: CrossAxisAlignment.center,
+                                  children: [
+                                    // Title, subtitle, button
+                                    Text(
+                                      'Weater app',
+                                      textAlign: TextAlign.center,
+                                      style: TextStyle(
+                                        fontSize: 36,
+                                        fontWeight: FontWeight.bold,
+                                        color: Colors.white,
+                                      ),
+                                    ),
+                                    const SizedBox(height: 16),
+                                    Text(
+                                      'Beautiful App that deliver real-time weather updates in a visually immersive way.',
+                                      textAlign: TextAlign.center,
+                                      style: TextStyle(
+                                        fontSize: 16,
+                                        color: Colors.white.withOpacity(0.9),
+                                      ),
+                                    ),
+                                    const SizedBox(height: 32),
+                                    _ProjectLinkButton(),
+                                    const SizedBox(height: 32),
+                                    // Phone mockup
+                                    Container(
+                                      decoration: BoxDecoration(
+                                        boxShadow: [
+                                          BoxShadow(
+                                            color: Colors.black.withOpacity(
+                                              0.18,
+                                            ),
+                                            blurRadius: 36,
+                                            spreadRadius: 1,
+                                            offset: Offset(32, 40),
+                                          ),
+                                        ],
+                                      ),
+                                      child: Image.asset(
+                                        'assets/weatherapp.webp',
+                                        height: 320,
+                                        fit: BoxFit.contain,
+                                      ),
+                                    ),
+                                  ],
+                                )
+                                : Row(
+                                  crossAxisAlignment: CrossAxisAlignment.center,
+                                  children: [
+                                    // Left: Title, subtitle, button
+                                    Expanded(
+                                      flex: 5,
+                                      child: Column(
+                                        mainAxisAlignment:
+                                            MainAxisAlignment.center,
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.start,
+                                        children: [
+                                          Text(
+                                            'Weather app',
+                                            style: TextStyle(
+                                              fontSize: 54,
+                                              fontWeight: FontWeight.bold,
+                                              color: Colors.white,
+                                            ),
+                                          ),
+                                          const SizedBox(height: 16),
+                                          Text(
+                                            'Beautiful App that deliver real-time weather updates in a visually immersive way.',
+                                            style: TextStyle(
+                                              fontSize: 20,
+                                              color: Colors.white.withOpacity(
+                                                0.9,
+                                              ),
+                                            ),
+                                          ),
+                                          const SizedBox(height: 32),
+                                          Padding(
+                                            padding: const EdgeInsets.only(
+                                              left: 90,
+                                            ),
+                                            child: _ProjectLinkButton(),
+                                          ),
+                                        ],
+                                      ),
+                                    ),
+                                    // Right: Phone mockup
+                                    Expanded(
+                                      flex: 5,
+                                      child: Align(
+                                        alignment: Alignment.center,
+                                        child: Transform.rotate(
+                                          angle: -0.18,
+                                          child: Container(
+                                            decoration: BoxDecoration(
+                                              boxShadow: [
+                                                BoxShadow(
+                                                  color: Colors.black
+                                                      .withOpacity(0.18),
+                                                  blurRadius: 36,
+                                                  spreadRadius: 1,
+                                                  offset: Offset(32, 40),
+                                                ),
+                                              ],
+                                            ),
+                                            child: Image.asset(
+                                              'assets/weatherapp.webp',
+                                              height: height * 0.75,
+                                              fit: BoxFit.contain,
+                                            ),
+                                          ),
+                                        ),
+                                      ),
+                                    ),
+                                  ],
+                                ),
                       ),
                     ),
                   ],
                 );
               },
             ),
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildLeftDescription() {
-    return Padding(
-      padding: const EdgeInsets.only(left: 30, top: 80),
-      child: Align(
-        alignment: Alignment.topLeft,
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 500),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              AnimatedSize(
-                duration: const Duration(milliseconds: 300),
-                curve: Curves.easeInOut,
-                child: _isExpanded
-                    ? Text(
-                  widget.description,
-                  style: const TextStyle(
-                    fontSize: 15,
-                    fontFamily: 'Montserrat',
-                    color: Color(0xFFCCE8DA),
-                  ),
-                )
-                    : Text(
-                  widget.description,
-                  maxLines: 5,
-                  overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(
-                    fontSize: 15,
-                    fontFamily: 'Montserrat',
-                    color: Color(0xFFCCE8DA),
-                  ),
-                ),
+            // Why Is It Special Section
+            Padding(
+              padding: const EdgeInsets.symmetric(vertical: 64, horizontal: 24),
+              child: LayoutBuilder(
+                builder: (context, constraints) {
+                  final isMobile = constraints.maxWidth < 900;
+                  return Column(
+                    children: [
+                      Text(
+                        'Why Is It Special',
+                        style: TextStyle(
+                          fontSize: isMobile ? 24 : 32,
+                          fontWeight: FontWeight.bold,
+                          color: Color(0xFF00796B),
+                        ),
+                      ),
+                      Container(
+                        margin: const EdgeInsets.symmetric(vertical: 8),
+                        height: 3,
+                        width: 60,
+                        color: Color(0xFFFF4F81),
+                      ),
+                      const SizedBox(height: 32),
+                      Flex(
+                        direction: isMobile ? Axis.vertical : Axis.horizontal,
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          isMobile
+                              ? _FeatureCard(
+                                icon: Icons.phone_iphone,
+                                title: 'Platforms',
+                                description:
+                                    'Mobile: android and ios.',
+                                isMobile: true,
+                              )
+                              : Expanded(
+                                child: _FeatureCard(
+                                  icon: Icons.phone_iphone,
+                                  title: 'Platforms',
+                                  description:
+                                      'Mobile: android and ios.',
+                                  isMobile: false,
+                                ),
+                              ),
+                          SizedBox(
+                            width: isMobile ? 0 : 32,
+                            height: isMobile ? 32 : 0,
+                          ),
+                          isMobile
+                              ? _FeatureCard(
+                                icon: Icons.tag,
+                                title: 'Tags',
+                                description:
+                                    '🚀 #Flutter💻 #Development📱 #MobileApps👨‍💻 #FreelanceDeveloper🌍 #CrossPlatformApps🛠️ #Flutter📦 #AppDevelopment💼 #HireMe.',
+                                isMobile: true,
+                              )
+                              : Expanded(
+                                child: _FeatureCard(
+                                  icon: Icons.tag,
+                                  title: 'Tags',
+                                  description:
+                                      '🚀 #Flutter💻 #Development📱 #MobileApps👨‍💻 #FreelanceDeveloper🌍 #CrossPlatformApps🛠️ #Flutter📦 #AppDevelopment💼 #HireMe.',
+                                  isMobile: false,
+                                ),
+                              ),
+                          SizedBox(
+                            width: isMobile ? 0 : 32,
+                            height: isMobile ? 32 : 0,
+                          ),
+                          isMobile
+                              ? _FeatureCard(
+                                icon: Icons.settings,
+                                title: 'Technologies',
+                                description:
+                                    'Flutter: modern framework that allows developers to build high-performance, cross-platform applications using a single Dart codebase.',
+                                isMobile: true,
+                              )
+                              : Expanded(
+                                child: _FeatureCard(
+                                  icon: Icons.settings,
+                                  title: 'Technologies',
+                                  description:
+                                      'Flutter: modern framework that allows developers to build high-performance, cross-platform applications using a single Dart codebase.',
+                                  isMobile: false,
+                                ),
+                              ),
+                          SizedBox(
+                            width: isMobile ? 0 : 32,
+                            height: isMobile ? 32 : 0,
+                          ),
+                          isMobile
+                              ? _FeatureCard(
+                                icon: Icons.person_outline_outlined,
+                                title: 'Developer',
+                                description:
+                                    'Zaki: Mobile App Developer | AI Enthusiast | Computer Vision Specialist | Metrology Engineer.',
+                                isMobile: true,
+                              )
+                              : Expanded(
+                                child: _FeatureCard(
+                                  icon: Icons.person_outline_outlined,
+                                  title: 'Developer',
+                                  description:
+                                      'Zaki: Mobile App Developer | AI Enthusiast | Computer Vision Specialist | Metrology Engineer.',
+                                  isMobile: false,
+                                ),
+                              ),
+                        ],
+                      ),
+                    ],
+                  );
+                },
               ),
-              const SizedBox(height: 8),
-              GestureDetector(
-                onTap: () => setState(() => _isExpanded = !_isExpanded),
-                child: Text(
-                  _isExpanded ? 'Show less' : 'Read more',
-                  style: const TextStyle(
-                    fontSize:18,
-                    color: Colors.white70,
-                    fontStyle: FontStyle.italic,
-                    decoration: TextDecoration.underline,
-                  ),
-                ),
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-
-  Widget _buildRightInfo() {
-    return Padding(
-      padding: const EdgeInsets.only(top: 80, left: 0),
-      child: SingleChildScrollView(
-        scrollDirection: Axis.horizontal,
-        child: Row(
-          spacing: 20,
-          children: [
-            infoColumn(FontAwesomeIcons.gear, 'Technologies', widget.tools),
-            const SizedBox(width: 10),
-            infoColumn(FontAwesomeIcons.laptopCode, 'Platforms', widget.platforms),
-            const SizedBox(width: 10),
-            infoColumn(FontAwesomeIcons.hashtag, 'Tags', widget.tags.map((t) => '#$t').toList()),
-            const SizedBox(width: 10),
-            infoColumn(FontAwesomeIcons.link, 'Links', widget.links, isLink: true),
-            const SizedBox(width: 10),
-            infoColumn(FontAwesomeIcons.user, 'Developer', ['@${widget.developer}']),
+            ),
           ],
         ),
       ),
     );
   }
+}
 
-  Widget infoColumn(IconData icon, String title, List<String> items,
-      {bool isLink = false}) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Row(
-            children: [
-              Icon(icon, color: const Color(0xFFCCE8DA), size: 14),
-              const SizedBox(width: 4),
-              Text(
-                  title,
-                  style: const TextStyle(
-                    fontFamily: 'Montserrat',
-                    fontSize: 13,
-                    fontWeight: FontWeight.bold,
-                    color: Color(0xFFCCE8DA),
+class _FeatureCard extends StatelessWidget {
+  final IconData icon;
+  final String title;
+  final String description;
+  final bool isMobile;
+  const _FeatureCard({
+    required this.icon,
+    required this.title,
+    required this.description,
+    this.isMobile = false,
+  });
 
-                ),
-              ),
-            ],
+  @override
+  Widget build(BuildContext context) {
+    final card = Container(
+      margin: EdgeInsets.symmetric(
+        horizontal: isMobile ? 0 : 8,
+        vertical: isMobile ? 8 : 0,
+      ),
+      padding: const EdgeInsets.all(32),
+      constraints: isMobile ? const BoxConstraints(maxWidth: 400) : null,
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(24),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.grey.withOpacity(0.08),
+            blurRadius: 16,
+            offset: const Offset(0, 8),
           ),
-
-        const SizedBox(height: 8),
-        ...items.map(
-              (item) => Padding(
-            padding: const EdgeInsets.symmetric(vertical: 3),
-            child: isLink
-                ? GestureDetector(
-              onTap: () => launchUrl(Uri.parse(item),
-                  mode: LaunchMode.externalApplication),
-              child: Text(
-                item,
-                style: const TextStyle(
-                  fontSize: 13,
-                  fontFamily: 'Montserrat',
-                  color: Color(0xFFCCE8DA),
-                  decoration: TextDecoration.underline,
-                ),
-              ),
-            )
-                : Text(
-              item,
-              style: const TextStyle(
-                fontSize: 13,
-                fontFamily: 'Montserrat',
-                color: Color(0xFFCCE8DA),
-              ),
+        ],
+        border: Border.all(color: Colors.grey.withOpacity(0.08)),
+      ),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(icon, size: 48, color: Color(0xFF00796B)),
+          const SizedBox(height: 16),
+          Text(
+            title,
+            style: const TextStyle(
+              fontSize: 20,
+              fontWeight: FontWeight.bold,
+              color: Color(0xFF00796B),
             ),
           ),
-        ),
-      ],
+          const SizedBox(height: 12),
+          Text(
+            description,
+            textAlign: TextAlign.center,
+            style: const TextStyle(fontSize: 15, color: Colors.black87),
+          ),
+        ],
+      ),
     );
+    return isMobile ? Center(child: card) : card;
   }
 }
 
-class TopCurveClipper extends CustomClipper<Path> {
-  final double progress;
-  TopCurveClipper({required this.progress});
-
+class LandingWaveClipper extends CustomClipper<Path> {
   @override
   Path getClip(Size size) {
     final path = Path();
-    path.lineTo(0, 30);
+    path.lineTo(0, size.height - 80);
     path.quadraticBezierTo(
       size.width / 4,
-      -80 * progress,
+      size.height,
       size.width / 2,
-      60 + 30 * progress,
+      size.height - 40,
     );
     path.quadraticBezierTo(
       size.width * 3 / 4,
-      120 - 60 * progress,
+      size.height - 120,
       size.width,
-      30,
+      size.height - 40,
     );
     path.lineTo(size.width, 0);
-    path.lineTo(size.width, size.height);
-    path.lineTo(0, size.height);
     path.close();
     return path;
   }
 
   @override
-  bool shouldReclip(covariant TopCurveClipper oldClipper) => true;
+  bool shouldReclip(CustomClipper<Path> oldClipper) => false;
+}
+
+class _ProjectLinkButton extends StatefulWidget {
+  @override
+  State<_ProjectLinkButton> createState() => _ProjectLinkButtonState();
+}
+
+class _ProjectLinkButtonState extends State<_ProjectLinkButton> {
+  bool _hovering = false;
+  static const String url =
+      'https://github.com/ZAKira-gpu/weather_app'; // Replace with your project link
+
+  @override
+  Widget build(BuildContext context) {
+    return MouseRegion(
+      onEnter: (_) => setState(() => _hovering = true),
+      onExit: (_) => setState(() => _hovering = false),
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 180),
+        curve: Curves.easeInOut,
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(28),
+          boxShadow: [
+            BoxShadow(
+              color: Colors.black.withOpacity(_hovering ? 0.12 : 0.07),
+              blurRadius: _hovering ? 16 : 8,
+              offset: const Offset(0, 4),
+            ),
+          ],
+          border: Border.all(
+            color: _hovering ? const Color(0xFFFF4F81) : Colors.transparent,
+            width: 1.5,
+          ),
+        ),
+        child: Material(
+          color: Colors.transparent,
+          child: InkWell(
+            borderRadius: BorderRadius.circular(28),
+            onTap: () async {
+              if (await canLaunch(url)) {
+                await launch(url);
+              }
+            },
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 16),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  FaIcon(
+                    FontAwesomeIcons.github,
+                    color:
+                        _hovering ? const Color(0xFFFF4F81) : Color(0xFF00796B),
+                    size: 22,
+                  ),
+                  const SizedBox(width: 12),
+                  Text(
+                    'Project Link',
+                    style: TextStyle(
+                      fontSize: 16,
+                      fontWeight: FontWeight.bold,
+                      color:
+                          _hovering
+                              ? const Color(0xFFFF4F81)
+                              : Color(0xFF00796B),
+                      letterSpacing: 0.5,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
 }

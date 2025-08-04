@@ -1,15 +1,14 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/foundation.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:url_launcher/url_launcher.dart';
+import 'package:website_portfolio/widgets/skills_logos.dart';
 
 class HeroSection extends StatelessWidget {
   const HeroSection({super.key, required this.onViewMyWorkTap});
 
   final void Function(String) onViewMyWorkTap;
-
-
-
 
   @override
   Widget build(BuildContext context) {
@@ -41,24 +40,41 @@ class HeroSection extends StatelessWidget {
                 Align(
                   alignment: isMobile ? Alignment.center : Alignment.centerLeft,
                   child: Padding(
-                    padding: const EdgeInsets.only(left: 135),
-                    child: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: const [
-                        HoverIcon(icon: FontAwesomeIcons.instagram, url: 'https://www.instagram.com/zakichaibdraa/'),
-                        SizedBox(width: 30),
-                        HoverIcon(icon: FontAwesomeIcons.linkedin, url: 'https://www.linkedin.com/in/mohammed-chaib-draa-855535285/'),
-                        SizedBox(width: 30),
-                        HoverIcon(icon: FontAwesomeIcons.github, url: 'https://github.com/ZAKira-gpu'),
-                        SizedBox(width: 30),
-                        HoverIcon(icon: FontAwesomeIcons.xTwitter, url: 'https://twitter.com/your-handle'),
-                      ],
+                    padding: EdgeInsets.only(left: isMobile ? 0 : 135),
+                    child: Flexible(
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          HoverIcon(
+                            icon: FontAwesomeIcons.instagram,
+                            url: 'https://www.instagram.com/zakichaibdraa/',
+                          ),
+                          SizedBox(width: isMobile ? 16 : 24),
+                          HoverIcon(
+                            icon: FontAwesomeIcons.linkedin,
+                            url:
+                                'https://www.linkedin.com/in/mohammed-chaib-draa-855535285/',
+                          ),
+                          SizedBox(width: isMobile ? 16 : 24),
+                          HoverIcon(
+                            icon: FontAwesomeIcons.github,
+                            url: 'https://github.com/ZAKira-gpu',
+                          ),
+                          SizedBox(width: isMobile ? 16 : 24),
+                          HoverIcon(
+                            icon: FontAwesomeIcons.xTwitter,
+                            url: 'https://twitter.com/your-handle',
+                          ),
+                        ],
+                      ),
                     ),
-
                   ),
                 ),
 
                 const SizedBox(height: 16),
+
+                // Skills Logos Section
+                const SkillsLogos(),
               ],
             ),
           ),
@@ -72,40 +88,34 @@ class HeroSection extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.center,
       children: [
         Text(
-          "HI , I’M ZAKI",
+          "HI , I'M ZAKI",
           textAlign: TextAlign.center,
           style: GoogleFonts.montserrat(
-            fontSize: 36,
+            fontSize: 28,
             fontWeight: FontWeight.bold,
             color: Colors.teal[800],
           ),
         ),
-        const SizedBox(height: 16),
+        const SizedBox(height: 12),
         const Text(
           "Mobile App Developer | AI Enthusiast |",
           textAlign: TextAlign.center,
-          style: TextStyle(
-            fontSize: 16,
-            color: Color(0xFF5ea092),
-          ),
+          style: TextStyle(fontSize: 14, color: Color(0xFF5ea092)),
         ),
-        const SizedBox(height: 8),
+        const SizedBox(height: 6),
         const Text(
           "Computer Vision Specialist | Metrology Engineer",
           textAlign: TextAlign.center,
-          style: TextStyle(
-            fontSize: 16,
-            color: Color(0xFF5ea092),
-          ),
+          style: TextStyle(fontSize: 14, color: Color(0xFF5ea092)),
         ),
-        const SizedBox(height: 32),
+        const SizedBox(height: 24),
         InkWell(
           borderRadius: BorderRadius.circular(12),
           onTap: () => onViewMyWorkTap("Projects"),
           child: Container(
             width: double.infinity,
-            height: 50,
-            margin: const EdgeInsets.symmetric(horizontal: 20),
+            height: 48,
+            margin: const EdgeInsets.symmetric(horizontal: 16),
             decoration: BoxDecoration(
               gradient: const LinearGradient(
                 colors: [Color(0xFF4DB6AC), Color(0xFF00796B)],
@@ -125,18 +135,10 @@ class HeroSection extends StatelessWidget {
               label: "VIEW MY WORK",
               onTap: () => onViewMyWorkTap("Projects"),
             ),
-
-
-
-
-
           ),
         ),
-        const SizedBox(height: 24),
-        Image.asset(
-          'assets/im.png',
-          width: width * 0.6,
-        ),
+        const SizedBox(height: 20),
+        Image.asset('assets/im.webp', width: width * 0.6, fit: BoxFit.contain),
       ],
     );
   }
@@ -153,7 +155,7 @@ class HeroSection extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  "HI , I’M ZAKI",
+                  "HI , I'M ZAKI",
                   style: GoogleFonts.montserrat(
                     fontSize: 72,
                     fontWeight: FontWeight.w700,
@@ -163,18 +165,12 @@ class HeroSection extends StatelessWidget {
                 const SizedBox(height: 20),
                 const Text(
                   "Mobile App Developer | AI Enthusiast |",
-                  style: TextStyle(
-                    fontSize: 20,
-                    color: Color(0xFF5ea092),
-                  ),
+                  style: TextStyle(fontSize: 20, color: Color(0xFF5ea092)),
                 ),
                 const SizedBox(height: 8),
                 const Text(
                   "Computer Vision Specialist | Metrology Engineer",
-                  style: TextStyle(
-                    fontSize: 20,
-                    color: Color(0xFF5ea092),
-                  ),
+                  style: TextStyle(fontSize: 20, color: Color(0xFF5ea092)),
                 ),
                 const SizedBox(height: 40),
                 InkWell(
@@ -202,24 +198,19 @@ class HeroSection extends StatelessWidget {
                       label: "VIEW MY WORK",
                       onTap: () => onViewMyWorkTap("Projects"),
                     ),
-
-
-
-
-
-
                   ),
                 ),
               ],
             ),
           ),
         ),
+
         Expanded(
           flex: 1,
           child: Padding(
             padding: const EdgeInsets.only(right: 50),
             child: Image.asset(
-              'assets/im.png',
+              'assets/im.webp',
               width: width * 0.25,
               fit: BoxFit.contain,
             ),
@@ -250,18 +241,31 @@ class _AnimatedSlideButtonState extends State<AnimatedSlideButton>
   late AnimationController _controller;
   late Animation<double> _floatAnimation;
   bool _hovering = false;
+  bool _isMobile = false;
 
   @override
   void initState() {
     super.initState();
+
+    // Check if we're on mobile
+    _isMobile = kIsWeb ? false : true;
+
     _controller = AnimationController(
       vsync: this,
       duration: const Duration(milliseconds: 3000),
-    )..repeat(reverse: true);
-
-    _floatAnimation = Tween<double>(begin: 0, end: -6).animate(
-      CurvedAnimation(parent: _controller, curve: Curves.easeInOut),
     );
+
+    // Only run continuous animation on desktop for better mobile performance
+    if (!_isMobile) {
+      _controller.repeat(reverse: true);
+    } else {
+      _controller.forward(); // Single animation on mobile
+    }
+
+    _floatAnimation = Tween<double>(
+      begin: 0,
+      end: -6,
+    ).animate(CurvedAnimation(parent: _controller, curve: Curves.easeInOut));
   }
 
   @override
@@ -270,11 +274,15 @@ class _AnimatedSlideButtonState extends State<AnimatedSlideButton>
     super.dispose();
   }
 
-  bool _isMobile(BuildContext context) => MediaQuery.of(context).size.width < 600;
+  bool _isMobileDevice(BuildContext context) =>
+      MediaQuery.of(context).size.width < 600;
 
   @override
   Widget build(BuildContext context) {
-    final isMobile = _isMobile(context);
+    final isMobile = _isMobileDevice(context);
+
+    // Update mobile state
+    _isMobile = isMobile;
 
     return MouseRegion(
       onEnter: (_) {
@@ -287,7 +295,10 @@ class _AnimatedSlideButtonState extends State<AnimatedSlideButton>
         animation: _floatAnimation,
         builder: (context, child) {
           return Transform.translate(
-            offset: Offset(0, _floatAnimation.value),
+            offset: Offset(
+              0,
+              _isMobile ? 0 : _floatAnimation.value,
+            ), // Disable float on mobile
             child: AnimatedScale(
               scale: _hovering ? 1.05 : 1.0,
               duration: const Duration(milliseconds: 200),
@@ -330,13 +341,16 @@ class _AnimatedSlideButtonState extends State<AnimatedSlideButton>
                   ),
                 ),
                 SizedBox(width: isMobile ? 8 : 12),
-                Text(
-                  widget.label,
-                  style: TextStyle(
-                    fontSize: isMobile ? 14 : 18,
-                    fontWeight: FontWeight.w600,
-                    color: Colors.white,
-                    letterSpacing: 1.1,
+                Flexible(
+                  child: Text(
+                    widget.label,
+                    style: TextStyle(
+                      fontSize: isMobile ? 14 : 18,
+                      fontWeight: FontWeight.w600,
+                      color: Colors.white,
+                      letterSpacing: 1.1,
+                    ),
+                    overflow: TextOverflow.ellipsis,
                   ),
                 ),
               ],
@@ -347,15 +361,12 @@ class _AnimatedSlideButtonState extends State<AnimatedSlideButton>
     );
   }
 }
+
 class HoverIcon extends StatefulWidget {
   final IconData icon;
   final String url;
 
-  const HoverIcon({
-    super.key,
-    required this.icon,
-    required this.url,
-  });
+  const HoverIcon({super.key, required this.icon, required this.url});
 
   @override
   State<HoverIcon> createState() => _HoverIconState();

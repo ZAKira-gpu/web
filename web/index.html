@@ -18,21 +18,106 @@
 
   <meta charset="UTF-8">
   <meta content="IE=Edge" http-equiv="X-UA-Compatible">
-  <meta name="description" content="A new Flutter project.">
+  <meta name="description" content="Zaki's Portfolio - Mobile App Developer | AI Enthusiast | Computer Vision Specialist">
+  
+  <!-- Mobile Performance Optimizations -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#45a99d">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Zaki's Portfolio">
+  
+  <!-- Performance optimizations -->
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="format-detection" content="telephone=no">
+  
+  <!-- Preload critical resources -->
+  <link rel="preload" href="main.dart.js" as="script">
+  <link rel="preload" href="flutter.js" as="script">
+  <link rel="dns-prefetch" href="//fonts.googleapis.com">
+  <link rel="dns-prefetch" href="//fonts.gstatic.com">
 
   <!-- iOS meta tags & icons -->
-  <meta name="mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black">
-  <meta name="apple-mobile-web-app-title" content="website_portfolio">
   <link rel="apple-touch-icon" href="icons/Icon-192.png">
 
   <!-- Favicon -->
   <link rel="icon" type="image/png" href="favicon.png"/>
 
-  <title>website_portfolio</title>
+  <title>Zaki's Portfolio</title>
   <link rel="manifest" href="manifest.json">
+  
+  <!-- Mobile Performance CSS -->
+  <style>
+    /* Disable animations on mobile for better performance */
+    @media (max-width: 768px) {
+      * {
+        animation-duration: 0.1s !important;
+        transition-duration: 0.1s !important;
+        animation-delay: 0s !important;
+        transition-delay: 0s !important;
+      }
+      
+      /* Optimize scrolling on mobile */
+      html, body {
+        -webkit-overflow-scrolling: touch;
+        scroll-behavior: auto;
+      }
+      
+      /* Reduce motion for accessibility and performance */
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          animation-duration: 0.01ms !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
+    }
+    
+    /* Loading indicator */
+    .loading {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: linear-gradient(135deg, #fafcfb 0%, #45a99d 100%);
+      color: white;
+      font-family: Arial, sans-serif;
+    }
+    
+    /* Hide loading when Flutter is ready */
+    .loading.hidden {
+      display: none;
+    }
+  </style>
 </head>
 <body>
+  <!-- Loading indicator -->
+  <div id="loading" class="loading">
+    <div style="text-align: center;">
+      <div style="font-size: 24px; margin-bottom: 16px;">Loading Portfolio...</div>
+      <div style="width: 40px; height: 40px; border: 4px solid rgba(255,255,255,0.3); border-top: 4px solid white; border-radius: 50%; animation: spin 1s linear infinite; margin: 0 auto;"></div>
+    </div>
+  </div>
+  
+  <style>
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+  </style>
+  
+  <script>
+    // Hide loading indicator when Flutter is ready
+    window.addEventListener('load', function() {
+      var loading = document.getElementById('loading');
+      if (loading) {
+        setTimeout(function() {
+          loading.classList.add('hidden');
+        }, 1000);
+      }
+    });
+  </script>
+  
   <script src="flutter_bootstrap.js" async></script>
 </body>
 </html>

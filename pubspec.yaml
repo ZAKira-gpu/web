@@ -42,6 +42,7 @@ dependencies:
   flutter_pdfview: ^1.2.5
   path_provider: ^2.1.2
   flutter_animate: ^4.2.0
+  flutter_svg: ^2.2.0
 
 
 dev_dependencies:
@@ -68,9 +69,30 @@ flutter:
   # To add assets to your application, add an assets section, like this:
   assets:
     - assets/logo.png
-    - assets/im.png
-    - assets/mtf.png
-    - assets/flu.png
+    - assets/im.webp
+    - assets/mtf.webp
+    - assets/flu.webp
+    - assets/Ai.webp
+    - assets/agil.webp
+    - assets/weatherapp.webp
+    - assets/webs.webp
+    - assets/mysql.svg
+    - assets/git.svg
+    - assets/ios.svg
+    - assets/android.svg
+    - assets/xd.svg
+    - assets/flutter.svg
+    - assets/flask.svg
+    - assets/fast-api.svg
+    - assets/python.svg
+    - assets/firebase.svg
+    - assets/supabase.svg
+    - assets/Booking.webp
+    - assets/Homepage.webp
+    - assets/What Interest 2.webp
+    - assets/FLUTTER.webp
+    - assets/GOOGLE.webp
+
 
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/to/resolution-aware-images
